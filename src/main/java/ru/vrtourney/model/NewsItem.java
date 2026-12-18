@@ -25,6 +25,12 @@ public class NewsItem {
     public void setTournamentId(Long id) { this.tournamentId=id; }
     public java.time.Instant getPublishedAt() { return publishedAt; }
 
+    public String getPublishedDateLabel() {
+        return publishedAt == null ? "" : java.time.format.DateTimeFormatter
+                .ofPattern("d MMM uuuu", java.util.Locale.forLanguageTag("ru-RU"))
+                .withZone(java.time.ZoneOffset.UTC).format(publishedAt);
+    }
+
     public NewsItem() {}
 
     public NewsItem(Long id, String title, String category, String source, String body) {

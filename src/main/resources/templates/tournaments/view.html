@@ -1,15 +1,24 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(${tournament.title}, ~{::section})}">
-<section class="panel narrow p-4 p-md-5">
-    <a class="d-inline-block mb-3" th:href="@{/tournaments}">← К списку турниров</a>
-    <h1 class="mb-4" th:text="${tournament.title}">Название</h1>
-    <dl class="row mb-0">
-        <dt class="col-sm-4">Дисциплина</dt><dd class="col-sm-8" th:text="${tournament.discipline}"></dd>
-        <dt class="col-sm-4">Формат</dt><dd class="col-sm-8" th:text="${tournament.format}"></dd>
-        <dt class="col-sm-4">Дата</dt><dd class="col-sm-8" th:text="${tournament.date}"></dd>
-        <dt class="col-sm-4">Описание</dt><dd class="col-sm-8" th:text="${tournament.description}"></dd><dt class="col-sm-4">ID</dt><dd class="col-sm-8" th:text="${tournament.id}"></dd>
-    </dl>
-    <a class="btn btn-primary mt-3" th:if="${tournament.format == '1x1'}" th:href="@{/tournaments/{id}/bracket(id=${tournament.id})}">Турнирная сетка</a>
+<section class="narrow">
+    <a class="back-link" th:href="@{/tournaments}">← К турнирам</a>
+    <article class="panel article-panel">
+        <div class="article-meta">
+            <span class="category-chip" th:text="${tournament.format}"></span>
+            <span class="news-date" th:text="|ID: ${tournament.id}|"></span>
+        </div>
+        <h1 th:text="${tournament.title}">Название</h1>
+        <div class="tournament-details">
+            <div class="detail-cell"><span class="meta-label">Дисциплина</span><span class="meta-value" th:text="${tournament.discipline}"></span></div>
+            <div class="detail-cell"><span class="meta-label">Формат</span><span class="meta-value" th:text="${tournament.format}"></span></div>
+            <div class="detail-cell"><span class="meta-label">Дата проведения</span><span class="meta-value" th:text="${tournament.date}"></span></div>
+        </div>
+        <h2 class="h5">Описание</h2>
+        <p class="description" th:text="${tournament.description}"></p>
+        <div class="article-actions">
+            <a class="btn btn-primary" th:if="${tournament.format == '1x1'}" th:href="@{/tournaments/{id}/bracket(id=${tournament.id})}">Турнирная сетка →</a>
+            <a class="btn btn-soft" th:href="@{/tournaments}">Все турниры</a>
+        </div>
+    </article>
 </section>
 </html>
-

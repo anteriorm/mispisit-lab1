@@ -1,9 +1,42 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Редакция', ~{::section})}">
 <section>
-<h1>Редакция</h1><p class="text-secondary">Импортируется только заголовок материала о соревнованиях из UploadVR. До одобрения новость не видна читателям. Проверьте тему, источник, содержание и возрастную уместность.</p>
-<p class="alert alert-info" th:if="${message}" th:text="${message}"></p>
-<form class="panel p-4 mb-3" th:action="@{/moderation}" method="post"><label for="key">Ключ редактора</label><input id="key" class="form-control mt-2 mb-3" type="password" name="key" required autocomplete="off"><button class="btn btn-secondary" name="action" value="list">Показать очередь</button> <button class="btn btn-primary" name="action" value="import">Импорт RSS</button></form>
-<div th:if="${authorized}"><p th:if="${#lists.isEmpty(candidates)}">Нет материалов на модерации</p><article class="panel p-4 mb-3" th:each="c:${candidates}"><h2 class="h5" th:text="${c.title}"></h2><p class="text-secondary" th:text="${c.url}"></p><form th:action="@{/moderation}" method="post"><input type="hidden" name="id" th:value="${c.id}"><label>Ключ редактора</label><input class="form-control my-2" name="key" type="password" required autocomplete="off"><button class="btn btn-primary" name="action" value="approve">Одобрить</button> <button class="btn btn-outline-danger" name="action" value="reject">Отклонить</button></form></article></div>
+    <header class="page-heading">
+        <div><h1>Редакция</h1><p>Импорт новостей о соревнованиях из UploadVR. До одобрения материал не виден читателям.</p></div>
+    </header>
+    <p class="alert alert-info" role="status" th:if="${message}" th:text="${message}"></p>
+    <form class="panel form-panel narrow mb-4" th:action="@{/moderation}" method="post">
+        <label for="key" class="form-label">Ключ редактора</label>
+        <input id="key" class="form-control" type="password" name="key" required autocomplete="off" placeholder="Введите ключ">
+        <div class="form-actions">
+            <button type="submit" class="btn btn-soft" name="action" value="list">Показать очередь</button>
+            <button type="submit" class="btn btn-primary" name="action" value="import">Импорт RSS</button>
+        </div>
+    </form>
+    <div th:if="${authorized}">
+        <h2 class="h4 mb-3">Очередь модерации</h2>
+        <div class="panel empty-state" th:if="${#lists.isEmpty(candidates)}">
+            <h2>Нет материалов на модерации</h2>
+            <p>Импортируйте RSS, чтобы проверить новые публикации.</p>
+        </div>
+        <div class="news-grid">
+            <article class="news-card" th:each="c : ${candidates}">
+                <span class="category-chip">На модерации</span>
+                <h2 class="news-title" th:text="${c.title}"></h2>
+                <p class="news-source" th:text="${c.url}"></p>
+                <p class="text-secondary small mb-0">Проверьте тему, источник и допустимость материала перед публикацией.</p>
+                <form class="news-card-footer w-100" th:action="@{/moderation}" method="post">
+                    <input type="hidden" name="id" th:value="${c.id}">
+                    <label class="form-label">Ключ редактора
+                        <input class="form-control mt-2" name="key" type="password" required autocomplete="off">
+                    </label>
+                    <div class="card-actions">
+                        <button class="btn btn-primary" name="action" value="approve">Одобрить</button>
+                        <button class="btn btn-outline-danger" name="action" value="reject">Отклонить</button>
+                    </div>
+                </form>
+            </article>
+        </div>
+    </div>
 </section>
 </html>

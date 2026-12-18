@@ -6,25 +6,25 @@
     <title th:text="${title} + ' — VR-Tourney'">VR-Tourney</title>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/site.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
 <header class="site-header">
-    <nav class="d-flex flex-column gap-2 p-4" aria-label="Основная навигация">
-        <a class="brand" th:href="@{/}">VR-Tourney</a>
-        <span class="version align-self-start">0.0.7</span>
-        <div class="nav flex-column gap-1 mt-3">
-            <a class="nav-link" th:href="@{/}">Главная</a>
-            <a class="nav-link" th:href="@{/tournaments}">Турниры</a>
-            <a class="nav-link" th:href="@{/tournaments/new}">Создать турнир</a>
-            <a class="nav-link" th:href="@{/news}">Новости</a><a class="nav-link" th:href="@{/moderation}">Редакция</a><a class="nav-link" th:href="@{/notifications}">Уведомления</a>
-            <a class="nav-link" th:href="@{/tournaments/admin-panel}">Панель администратора</a>
-        </div>
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark" aria-hidden="true">VR</span>
+        <span class="brand-copy"><span class="brand-name">VR-Tourney</span><span class="version">0.0.7</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Основная навигация">
+        <a class="nav-link" data-route="/" th:href="@{/}"><span class="nav-dot" aria-hidden="true"></span>Главная</a>
+        <a class="nav-link" data-route="/tournaments" th:href="@{/tournaments}"><span class="nav-dot" aria-hidden="true"></span>Турниры</a>
+        <a class="nav-link" data-route="/tournaments/new" th:href="@{/tournaments/new}"><span class="nav-dot" aria-hidden="true"></span>Создать турнир</a>
+        <a class="nav-link" data-route="/news" th:href="@{/news}"><span class="nav-dot" aria-hidden="true"></span>Новости</a>
+        <a class="nav-link" data-route="/notifications" th:href="@{/notifications}"><span class="nav-dot" aria-hidden="true"></span>Уведомления</a>
+        <hr class="nav-divider">
+        <a class="nav-link" data-route="/moderation" th:href="@{/moderation}"><span class="nav-dot" aria-hidden="true"></span>Редакция</a>
+        <a class="nav-link" data-route="/tournaments/admin-panel" th:href="@{/tournaments/admin-panel}"><span class="nav-dot" aria-hidden="true"></span>Панель администратора</a>
     </nav>
 </header>
-<main class="workspace p-4 p-lg-5" th:insert="${content}"></main>
+<main class="workspace" th:insert="${content}"></main>
 </body>
 </html>
-
-
-
-

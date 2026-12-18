@@ -1,15 +1,64 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Лента', ~{::section})}">
-<section class="">
-<div class="d-flex justify-content-between align-items-center mb-4">
-<h1 class="mb-0">Лента новостей</h1><a class="btn btn-primary" th:href="@{/news/new}">Добавить новость</a></div>
-<form class="panel p-3 mb-4 d-flex gap-2 flex-wrap" method="get" th:action="@{/news}"><input class="form-control flex-grow-1" style="max-width:320px" name="q" placeholder="Поиск по новостям" th:value="${q}"><select class="form-select" style="max-width:220px" name="category"><option value="">Все рубрики</option><option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option></select><button class="btn btn-primary">Найти</button><a class="btn btn-secondary" th:href="@{/news}">Сбросить</a></form>
-<div class="panel p-5 text-center" th:if="${#lists.isEmpty(news)}"><h2 class="h4">Новостей пока нет</h2><p class="text-secondary mb-0">Добавьте первую новость, и она появится здесь.</p></div>
-<article class="panel p-4 mb-3" th:each="item : ${news}">
-<p class="category" th:if="${!#strings.isEmpty(item.category)}" th:text="${item.category}"></p>
-<h2 class="h4"><a th:href="@{/news/{id}(id=${item.id})}" th:text="${item.title}"></a></h2>
-<a th:if="${item.tournamentId != null}" th:href="@{/tournaments/{id}(id=${item.tournamentId})}">Карточка турнира →</a><p class="text-secondary mb-0" th:if="${!#strings.isEmpty(item.source)}">Источник: <span th:text="${item.source}"></span></p></article>
+<section>
+    <header class="page-heading">
+        <div>
+            <h1>Новости</h1>
+            <p>Анонсы соревнований, события и материалы о VR-спорте.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/news/new}">+ Добавить новость</a>
+    </header>
+
+    <form class="panel news-filter" method="get" th:action="@{/news}">
+        <div>
+            <label class="form-label" for="news-query">Поиск по новостям</label>
+            <input id="news-query" class="form-control" type="search" name="q" placeholder="Название или ключевое слово" th:value="${q}">
+        </div>
+        <div>
+            <label class="form-label" for="news-category">Рубрика</label>
+            <select id="news-category" class="form-select" name="category">
+                <option value="">Все рубрики</option>
+                <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Найти</button>
+            <a class="btn btn-soft" th:href="@{/news}">Сбросить</a>
+        </div>
+    </form>
+
+    <div class="panel empty-state" th:if="${#lists.isEmpty(news)}">
+        <div th:if="${#strings.isEmpty(q) and #strings.isEmpty(category)}">
+            <h2>Новостей пока нет</h2>
+            <p>Добавьте первую новость или опубликуйте анонс турнира.</p>
+            <a class="btn btn-primary" th:href="@{/news/new}">Добавить новость</a>
+        </div>
+        <div th:unless="${#strings.isEmpty(q) and #strings.isEmpty(category)}">
+            <h2>Ничего не найдено</h2>
+            <p>Измените запрос или выберите другую рубрику.</p>
+            <a class="btn btn-soft" th:href="@{/news}">Сбросить фильтры</a>
+        </div>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(news)}">
+        <p class="news-summary" th:text="|Публикаций: ${#lists.size(news)}|">Публикаций</p>
+        <div class="news-grid">
+            <article class="news-card" th:each="item : ${news}" th:classappend="${item.tournamentId != null} ? ' is-announcement' : ''">
+                <div class="news-card-top">
+                    <span class="category-chip" th:text="${#strings.isEmpty(item.category) ? 'Без рубрики' : item.category}">Рубрика</span>
+                    <time class="news-date" th:text="${item.publishedDateLabel}">Дата</time>
+                </div>
+                <h2 class="news-title" th:text="${item.title}">Заголовок новости</h2>
+                <p class="news-preview" th:if="${!#strings.isEmpty(item.body)}" th:text="${item.body}">Текст новости</p>
+                <footer class="news-card-footer">
+                    <span class="news-source" th:if="${!#strings.isEmpty(item.source)}">Источник: <strong th:text="${item.source}"></strong></span>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" th:href="@{/news/{id}(id=${item.id})}">Читать новость →</a>
+                        <a class="btn btn-soft btn-sm" th:if="${item.tournamentId != null}" th:href="@{/tournaments/{id}(id=${item.tournamentId})}">Карточка турнира</a>
+                    </div>
+                </footer>
+            </article>
+        </div>
+    </div>
 </section>
 </html>
-
-

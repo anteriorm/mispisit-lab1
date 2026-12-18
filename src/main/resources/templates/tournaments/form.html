@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Создание турнира', ~{::section})}">
 <section class="narrow">
-    <h1 class="mb-4">Создание турнира</h1>
+    <a class="back-link" th:href="@{/tournaments}">← К турнирам</a><header class="page-heading"><div><h1>Создание турнира</h1><p>Укажите дисциплину, формат и дату соревнования.</p></div></header>
     <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
-    <form class="panel p-4" th:action="@{/tournaments/new}" th:object="${tournament}" method="post">
+    <form class="panel form-panel" th:action="@{/tournaments/new}" th:object="${tournament}" method="post">
         <label class="form-label mt-3" for="title">Название турнира</label>
         <input class="form-control" type="text" th:field="*{title}" required maxlength="80">
 

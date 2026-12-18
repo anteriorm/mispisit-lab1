@@ -1,4 +1,26 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Уведомления', ~{::section})}">
-<section><h1>Уведомления</h1><div class="panel p-4 mb-3" th:if="${tournamentNotification != null}"><h2 class="h5">Создан турнир</h2><a th:href="@{/tournaments/{id}(id=${tournamentNotification.tournament.id})}" th:text="${tournamentNotification.tournament.title}"></a><p class="mt-2">Новое · <span th:text="${tournamentTime}"></span></p></div><div class="panel p-4" th:if="${newsNotification != null}"><h2 class="h5">Опубликована новость</h2><a th:href="@{/news/{id}(id=${newsNotification.news.id})}" th:text="${newsNotification.news.title}"></a><p class="mt-2">Новое · <span th:text="${newsTime}"></span></p></div><p th:if="${tournamentNotification == null and newsNotification == null}">Пока нет уведомлений</p></section>
+<section>
+    <header class="page-heading"><div><h1>Уведомления</h1><p>Последние события платформы.</p></div></header>
+    <div class="panel notification-card" th:if="${tournamentNotification != null}">
+        <div>
+            <span class="category-chip">Создан турнир</span>
+            <h2 th:text="${tournamentNotification.tournament.title}"></h2>
+            <p th:text="${tournamentTime}"></p>
+        </div>
+        <a class="btn btn-soft" th:href="@{/tournaments/{id}(id=${tournamentNotification.tournament.id})}">Открыть турнир →</a>
+    </div>
+    <div class="panel notification-card" th:if="${newsNotification != null}">
+        <div>
+            <span class="category-chip">Опубликована новость</span>
+            <h2 th:text="${newsNotification.news.title}"></h2>
+            <p th:text="${newsTime}"></p>
+        </div>
+        <a class="btn btn-soft" th:href="@{/news/{id}(id=${newsNotification.news.id})}">Читать новость →</a>
+    </div>
+    <div class="panel empty-state" th:if="${tournamentNotification == null and newsNotification == null}">
+        <h2>Пока нет уведомлений</h2>
+        <p>Здесь появятся события после создания турнира или публикации новости.</p>
+    </div>
+</section>
 </html>
