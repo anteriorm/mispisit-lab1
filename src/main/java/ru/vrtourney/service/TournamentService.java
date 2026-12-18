@@ -17,9 +17,9 @@ public class TournamentService {
 
     private final TournamentNotificationRepository notifications;
 
-    public TournamentService(TournamentRepository repository, TournamentNotificationRepository notifications) {
+    public TournamentService(TournamentRepository repository, TournamentNotificationRepository notifications, NewsPublicationService publications) {
         this.repository = repository;
-        this.notifications = notifications;
+        this.notifications = notifications; this.publications=publications;
     }
 
     public List<Tournament> findAll() {
@@ -31,7 +31,11 @@ public class TournamentService {
     }
 
     @Transactional
-    public Tournament save(Tournament tournament) {
+    public Tournament save(Tournament tournament) { return save(tournament, false, "", ""); }
+
+    private final NewsPublicationService publications;
+    @Transactional
+    public Tournament save(Tournament tournament, boolean announce, String announcementTitle, String announcementText) {
         if (tournament.getId() != null) {
             throw new IllegalArgumentException("Создание турнира не принимает готовый идентификатор");
         }
@@ -43,7 +47,13 @@ public class TournamentService {
         tournament.setDescription(description == null || description.isBlank() ? "Не указано" : description.trim());
         Tournament saved = repository.save(tournament);
         notifications.save(new TournamentNotification(saved));
+        if (announce) publications.announce(saved.getId(), announcementTitle.trim(),
+            announcementText.trim() + "\nДисциплина: " + saved.getDiscipline() + "\nФормат: " + saved.getFormat() + "\nДата: " + saved.getDate());
         return saved;
     }
 }
+
+
+
+
 

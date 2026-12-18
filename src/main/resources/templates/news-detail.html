@@ -6,5 +6,6 @@
 <p><strong>Источник:</strong> <span th:text="${item.source}"></span></p>
 <p th:text="${item.body}">Текст новости</p>
 <p><a href="/news">← Назад к ленте</a></p><a class="btn btn-outline-secondary" th:href="@{/news/{id}/edit(id=${item.id})}">Редактировать</a>
-</section>
+<p><a th:if="${item.tournamentId != null}" th:href="@{/tournaments/{id}(id=${item.tournamentId})}">Перейти к турниру →</a></p></section>
 </html>
+

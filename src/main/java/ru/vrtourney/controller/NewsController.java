@@ -21,8 +21,12 @@ public class NewsController {
 
     // ПРОСМОТР: список
     @GetMapping
-    public String list(Model model) {
-        model.addAttribute("news", newsService.findAll());
+    public String list(@RequestParam(defaultValue="") String q,@RequestParam(defaultValue="") String category,Model model) {
+                model.addAttribute("q",q);model.addAttribute("category",category);
+        String query=q.toLowerCase(java.util.Locale.ROOT).strip();
+        model.addAttribute("news", newsService.findAll().stream()
+          .filter(n -> category.isBlank() || category.equalsIgnoreCase(n.getCategory()))
+          .filter(n -> query.isBlank() || (n.getTitle()+" "+n.getBody()).toLowerCase(java.util.Locale.ROOT).contains(query)).toList());
         return "news-list";
     }
 
@@ -47,8 +51,8 @@ public class NewsController {
     // ИЗМЕНЕНИЕ: сохранение
     @PostMapping("/new")
     public String create(@ModelAttribute NewsItem newsItem, Model model) {
-        if (newsItem.getTitle() == null || newsItem.getTitle().trim().isEmpty()) {
-            model.addAttribute("error", "Заголовок не может быть пустым");
+        if (newsItem.getTitle() == null || newsItem.getTitle().trim().isEmpty() || newsItem.getTitle().length()>160 || (newsItem.getBody()!=null && newsItem.getBody().length()>2000) || !ru.vrtourney.service.ContentRules.safe(newsItem.getTitle()+" "+newsItem.getBody()+" "+newsItem.getSource()+" "+newsItem.getCategory())) {
+            model.addAttribute("error", "Укажите непустой безопасный заголовок (до 160 символов) и текст до 2000 символов.");
             return "news-form";
         }
         publications.publish(newsItem.getTitle(), newsItem.getCategory(),
@@ -62,3 +66,7 @@ public class NewsController {
         return "redirect:/access-denied";
     }
 }
+
+
+
+

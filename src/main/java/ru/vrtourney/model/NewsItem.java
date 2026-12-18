@@ -17,6 +17,14 @@ public class NewsItem {
     @Column(columnDefinition = "text")
     private String body;
 
+    @Column(name="tournament_id")
+    private Long tournamentId;
+    @Column(name="published_at", nullable=false)
+    private java.time.Instant publishedAt = java.time.Instant.now();
+    public Long getTournamentId() { return tournamentId; }
+    public void setTournamentId(Long id) { this.tournamentId=id; }
+    public java.time.Instant getPublishedAt() { return publishedAt; }
+
     public NewsItem() {}
 
     public NewsItem(Long id, String title, String category, String source, String body) {
@@ -39,3 +47,4 @@ public class NewsItem {
     public String getBody() { return body; }
     public void setBody(String body) { this.body = body; }
 }
+

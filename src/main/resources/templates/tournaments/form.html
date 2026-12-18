@@ -28,8 +28,27 @@
         <label class="form-label mt-3" for="description">Описание</label>
         <textarea class="form-control" th:field="*{description}" maxlength="500" rows="3"></textarea>
 
+        <div class="panel p-3 mt-4">
+          <div class="form-check">
+            <input id="announce" class="form-check-input" type="checkbox" name="announce" value="true" th:checked="${announce == true}" aria-controls="announcement">
+            <label class="form-check-label" for="announce">Разместить анонс в новостной ленте</label>
+          </div>
+          <div id="announcement" class="mt-3" th:hidden="${announce != true}">
+            <label for="announcementTitle" class="form-label">Заголовок анонса</label>
+            <input class="form-control" id="announcementTitle" name="announcementTitle" th:value="${announcementTitle}" maxlength="160">
+            <label for="announcementText" class="form-label mt-3">Текст анонса</label>
+            <textarea class="form-control" id="announcementText" name="announcementText" rows="4" maxlength="2000" th:text="${announcementText}"></textarea>
+            <small class="text-secondary">Дисциплина, формат и дата добавятся автоматически.</small>
+          </div>
+        </div>
+        <script>
+        const a=document.getElementById('announce'), box=document.getElementById('announcement');
+        function update(){box.hidden=!a.checked; box.querySelectorAll('input,textarea').forEach(x=>{x.required=a.checked;x.disabled=!a.checked;});}
+        a.addEventListener('change',update);update();
+        </script>
         <button class="btn btn-primary mt-4" type="submit">Создать турнир</button>
     </form>
 </section>
 </html>
+
 

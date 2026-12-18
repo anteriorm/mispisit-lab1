@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Турнирная сетка', ~{::section})}">
+<section class="panel p-4 p-md-5">
+  <a th:href="@{/tournaments/{id}(id=${tournament.id})}">← К карточке турнира</a>
+  <h1 class="mt-3">Турнирная сетка</h1>
+  <h2 class="h5" th:text="${tournament.title}"></h2>
+  <div class="alert alert-danger mt-3" th:if="${error}" th:text="${error}"></div>
+  <form th:if="${matches.isEmpty()}" method="post" th:action="@{/tournaments/{id}/bracket/create(id=${tournament.id})}">
+    <label class="form-label" for="participants">Участники (2, 4, 8 или 16, по одному имени на строке)</label>
+    <textarea id="participants" name="participants" class="form-control mb-3" rows="8" maxlength="1500" required placeholder="Alpha&#10;Beta&#10;Gamma&#10;Delta"></textarea>
+    <button class="btn btn-primary" type="submit">Сформировать сетку</button>
+  </form>
+  <div th:unless="${matches.isEmpty()}" class="bracket-board">
+    <article th:each="m : ${matches}" class="bracket-card" th:style="|grid-column: ${m.roundNo}|">
+      <small th:text="|Раунд ${m.roundNo} · Матч ${m.matchNo}|"></small>
+      <div th:classappend="${m.winner != null and m.winner == m.participantOne} ? ' bracket-winner'" th:text="${m.participantOne ?: 'Ожидает участника'}"></div>
+      <div th:classappend="${m.winner != null and m.winner == m.participantTwo} ? ' bracket-winner'" th:text="${m.participantTwo ?: 'Ожидает участника'}"></div>
+      <form method="post" th:if="${m.ready}" th:action="@{/tournaments/{id}/bracket/{matchId}/winner(id=${tournament.id},matchId=${m.id})}" class="d-flex gap-2 mt-2">
+        <button class="btn btn-sm btn-outline-light" name="side" value="1">Победил 1</button>
+        <button class="btn btn-sm btn-outline-light" name="side" value="2">Победил 2</button>
+      </form>
+      <strong th:if="${m.winner != null}" th:text="|Победитель: ${m.winner}|"></strong>
+    </article>
+  </div>
+  <p class="mt-3 mb-0" th:if="${!matches.isEmpty() and matches[matches.size()-1].winner != null}" th:text="|Победитель турнира: ${matches[matches.size()-1].winner}|"></p>
+</section>
+</html>

@@ -1,7 +1,7 @@
 name: Build, test and publish VR-Tourney
 on:
   push:
-    branches: [lab6]
+    branches: [lab7]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,20 +14,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      TAG: 0.0.6
+      TAG: 0.0.7
       IMAGE: ghcr.io/anteriorm/mispisit-lab1
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Fetch previous release refs
-        run: git fetch origin refs/heads/lab5:refs/remotes/origin/lab5
+        run: git fetch origin refs/heads/lab5:refs/remotes/origin/lab5 refs/heads/lab6:refs/remotes/origin/lab6
       - name: Build image
         run: |
           docker build --platform linux/amd64 \
             --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
             --label org.opencontainers.image.revision="${{ github.sha }}" \
             -t "$IMAGE:$TAG" .
+      - name: Unit tests
+        run: docker run --rm -v "$PWD:/app" -w /app maven:3.9-eclipse-temurin-21 mvn -B -Dtest=ContentRulesTest,BracketServiceTest test
       - name: Migration, backup, restore and website checks
         shell: bash
         run: bash scripts/verify-release.sh | tee release-verification.log
