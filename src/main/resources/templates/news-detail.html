@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Карточка новости', ~{::section})}">
+<section class="panel p-4">
+<h1 th:text="${item.title}">Заголовок</h1>
+<p><strong>Рубрика:</strong> <span th:text="${item.category}"></span></p>
+<p><strong>Источник:</strong> <span th:text="${item.source}"></span></p>
+<p th:text="${item.body}">Текст новости</p>
+<p><a href="/news">← Назад к ленте</a></p><a class="btn btn-outline-secondary" th:href="@{/news/{id}/edit(id=${item.id})}">Редактировать</a>
+</section>
+</html>
