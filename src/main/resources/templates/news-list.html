@@ -3,8 +3,8 @@
 <section class="">
 <div class="d-flex justify-content-between align-items-center mb-4">
 <h1 class="mb-0">Лента новостей</h1><a class="btn btn-primary" th:href="@{/news/new}">Добавить новость</a></div>
-<form class="panel p-3 mb-4 d-flex gap-2 flex-wrap" method="get" th:action="@{/news}"><input class="form-control flex-grow-1" style="max-width:320px" name="q" placeholder="Поиск по новостям" th:value="${q}"><select class="form-select" style="max-width:220px" name="category"><option value="">Все рубрики</option><option th:each="c:${{'Турниры','VR-спорт','Новости','Обзоры'}}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option></select><button class="btn btn-primary">Найти</button><a class="btn btn-secondary" th:href="@{/news}">Сбросить</a></form>
-<div class="panel p-5 text-center" th:if="${news.isEmpty()}"><h2 class="h4">Новостей пока нет</h2><p class="text-secondary mb-0">Добавьте первую новость, и она появится здесь.</p></div>
+<form class="panel p-3 mb-4 d-flex gap-2 flex-wrap" method="get" th:action="@{/news}"><input class="form-control flex-grow-1" style="max-width:320px" name="q" placeholder="Поиск по новостям" th:value="${q}"><select class="form-select" style="max-width:220px" name="category"><option value="">Все рубрики</option><option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option></select><button class="btn btn-primary">Найти</button><a class="btn btn-secondary" th:href="@{/news}">Сбросить</a></form>
+<div class="panel p-5 text-center" th:if="${#lists.isEmpty(news)}"><h2 class="h4">Новостей пока нет</h2><p class="text-secondary mb-0">Добавьте первую новость, и она появится здесь.</p></div>
 <article class="panel p-4 mb-3" th:each="item : ${news}">
 <p class="category" th:if="${!#strings.isEmpty(item.category)}" th:text="${item.category}"></p>
 <h2 class="h4"><a th:href="@{/news/{id}(id=${item.id})}" th:text="${item.title}"></a></h2>

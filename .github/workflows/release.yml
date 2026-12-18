@@ -29,7 +29,7 @@ jobs:
             --label org.opencontainers.image.revision="${{ github.sha }}" \
             -t "$IMAGE:$TAG" .
       - name: Unit tests
-        run: docker run --rm -v "$PWD:/app" -w /app maven:3.9-eclipse-temurin-21 mvn -B -Dtest=ContentRulesTest,BracketServiceTest test
+        run: docker run --rm -v "$PWD:/app" -w /app maven:3.9-eclipse-temurin-21 mvn -B -Dtest=ContentRulesTest,BracketServiceTest,NewsTemplateTest test
       - name: Migration, backup, restore and website checks
         shell: bash
         run: bash scripts/verify-release.sh | tee release-verification.log

@@ -22,7 +22,8 @@ public class NewsController {
     // ПРОСМОТР: список
     @GetMapping
     public String list(@RequestParam(defaultValue="") String q,@RequestParam(defaultValue="") String category,Model model) {
-                model.addAttribute("q",q);model.addAttribute("category",category);
+                model.addAttribute("q", q); model.addAttribute("category", category);
+        model.addAttribute("categories", java.util.List.of("Турниры", "VR-спорт", "Новости", "Обзоры"));
         String query=q.toLowerCase(java.util.Locale.ROOT).strip();
         model.addAttribute("news", newsService.findAll().stream()
           .filter(n -> category.isBlank() || category.equalsIgnoreCase(n.getCategory()))
