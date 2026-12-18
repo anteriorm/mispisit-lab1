@@ -25,7 +25,11 @@
         <label class="form-label mt-3" for="date">Дата проведения</label>
         <input class="form-control" type="date" th:field="*{date}" required>
 
+        <label class="form-label mt-3" for="description">Описание</label>
+        <textarea class="form-control" th:field="*{description}" maxlength="500" rows="3"></textarea>
+
         <button class="btn btn-primary mt-4" type="submit">Создать турнир</button>
     </form>
 </section>
 </html>
+

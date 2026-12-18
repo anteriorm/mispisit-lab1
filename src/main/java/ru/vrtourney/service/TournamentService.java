@@ -39,8 +39,11 @@ public class TournamentService {
             throw new IllegalArgumentException("Название турнира не может быть пустым");
         }
         tournament.setTitle(tournament.getTitle().trim());
+        String description = tournament.getDescription();
+        tournament.setDescription(description == null || description.isBlank() ? "Не указано" : description.trim());
         Tournament saved = repository.save(tournament);
         notifications.save(new TournamentNotification(saved));
         return saved;
     }
 }
+

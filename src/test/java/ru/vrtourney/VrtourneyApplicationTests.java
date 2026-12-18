@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class VrtourneyApplicationTests {
     @Value("${local.server.port}") int port;
-    @Autowired TournamentRepository repository;
+    @Autowired TournamentRepository repository; @Autowired ru.vrtourney.repository.TournamentNotificationRepository notifications;
     private final HttpClient client = HttpClient.newHttpClient();
     private HttpResponse<String> get(String path) throws Exception {
         return client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).build(),
@@ -28,7 +28,7 @@ class VrtourneyApplicationTests {
     @Test void persistsTournamentAndKeepsLab2Routes() throws Exception {
         assertEquals(0L, repository.count());
         assertTrue(get("/tournaments").body().contains("Турниров пока нет"));
-        assertTrue(get("/").body().contains("0.0.4"));
+        assertTrue(get("/").body().contains("0.0.6"));
         assertEquals(302, post("title=VR+Persistence&discipline=Beat+Saber&format=1x1&date=2026-12-01").statusCode());
         Long id = repository.findAll().getFirst().getId();
         try {
@@ -51,6 +51,9 @@ class VrtourneyApplicationTests {
                 assertTrue(post(invalid).body().contains("корректную дату"));
             }
             assertEquals(1L, repository.count());
-        } finally { repository.deleteById(id); }
+        } finally { notifications.deleteAll(); repository.deleteById(id); }
     }
 }
+
+
+

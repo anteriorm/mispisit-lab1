@@ -1,0 +1,51 @@
+name: Build, test and publish VR-Tourney
+on:
+  push:
+    branches: [lab6]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: 0.0.6
+      IMAGE: ghcr.io/anteriorm/mispisit-lab1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch previous release refs
+        run: git fetch origin refs/heads/lab5:refs/remotes/origin/lab5
+      - name: Build image
+        run: |
+          docker build --platform linux/amd64 \
+            --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
+            --label org.opencontainers.image.revision="${{ github.sha }}" \
+            -t "$IMAGE:$TAG" .
+      - name: Migration, backup, restore and website checks
+        shell: bash
+        run: bash scripts/verify-release.sh | tee release-verification.log
+      - name: Upload verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-${{ env.TAG }}
+          path: |
+            verification/
+            release-verification.log
+          if-no-files-found: warn
+      - name: Publish new image only
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          if docker manifest inspect "$IMAGE:$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists; refusing to overwrite it"; exit 1
+          fi
+          docker push "$IMAGE:$TAG"

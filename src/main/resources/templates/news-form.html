@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Добавить новость', ~{::section})}">
+<section class="panel p-4">
+<h1>Добавить новость</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<form th:action="@{/news/new}" th:object="${newsItem}" method="post">
+    <label class="form-label d-block mt-3">Заголовок *</label>
+    <input class="form-control" type="text" th:field="*{title}" required />
+    <label class="form-label d-block mt-3">Рубрика</label>
+    <input class="form-control" type="text" th:field="*{category}" placeholder="Турниры / Киберспорт / Обзоры" />
+    <label class="form-label d-block mt-3">Источник</label>
+    <input class="form-control" type="text" th:field="*{source}" />
+    <label class="form-label d-block mt-3">Текст</label>
+    <textarea class="form-control" th:field="*{body}" rows="4"></textarea>
+    
+    <button class="btn btn-primary mt-3" type="submit">Сохранить</button>
+</form>
+</section>
+</html>

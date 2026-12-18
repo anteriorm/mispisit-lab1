@@ -14,7 +14,7 @@
             <thead>
             <tr>
                 <th>ID</th><th>Название</th><th>Дисциплина</th>
-                <th>Формат</th><th>Дата</th><th>Карточка</th>
+                <th>Формат</th><th>Дата</th><th>Описание</th><th>Карточка</th>
             </tr>
             </thead>
             <tbody>
@@ -24,10 +24,12 @@
                 <td th:text="${t.discipline}">Beat Saber</td>
                 <td th:text="${t.format}">1x1</td>
                 <td th:text="${t.date}">2026-11-15</td>
-                <td><a th:href="@{/tournaments/{id}(id=${t.id})}">Открыть</a></td>
+                <td th:text="${t.description}"></td><td><a th:href="@{/tournaments/{id}(id=${t.id})}">Открыть</a></td>
             </tr>
             </tbody>
         </table>
     </div>
 </section>
 </html>
+
+

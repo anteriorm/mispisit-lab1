@@ -1,11 +1,7 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Главная', ~{::section})}">
-<section class="hero p-4 p-md-5">
-    <h1 class="display-5 fw-bold">Турниры VR-спорта</h1>
-    <p class="lead">Создавайте турниры и просматривайте расписание соревнований.</p>
-    <div class="d-flex flex-wrap gap-2 mt-4">
-        <a class="btn btn-primary" th:href="@{/tournaments}">Открыть список турниров</a>
-        <a class="btn btn-outline-light" th:href="@{/tournaments/new}">Создать турнир</a>
-    </div>
+<section>
+<div class="panel p-5 mb-4"><h1>VR-Tourney</h1><p class="lead">Турниры и новости VR-спорта</p><p>Организуйте соревнования, следите за событиями и новостями на одной платформе.</p><a class="btn btn-primary" th:href="@{/tournaments}">Турниры</a> <a class="btn btn-secondary" th:href="@{/news}">Новости</a></div>
+<div class="row g-3"><div class="col-md-6"><div class="panel p-4"><h2 class="h4">Участнику</h2><p>Выберите соревнование и узнайте его условия.</p><a th:href="@{/tournaments}">Перейти к турнирам →</a></div></div><div class="col-md-6"><div class="panel p-4"><h2 class="h4">Читателю</h2><p>Следите за новостями VR-спорта и объявлениями.</p><a th:href="@{/news}">Открыть ленту →</a></div></div></div>
 </section>
 </html>

@@ -1,3 +1,7 @@
 target/
 .idea/
 *.iml
+
+/backup/
+/verification/
+/release-verification.log

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Лента', ~{::section})}">
+<section class="">
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h1 class="mb-0">Лента новостей</h1><a class="btn btn-primary" th:href="@{/news/new}">Добавить новость</a></div>
+<div class="panel p-5 text-center" th:if="${news.isEmpty()}"><h2 class="h4">Новостей пока нет</h2><p class="text-secondary mb-0">Добавьте первую новость, и она появится здесь.</p></div>
+<article class="panel p-4 mb-3" th:each="item : ${news}">
+<p class="category" th:if="${!#strings.isEmpty(item.category)}" th:text="${item.category}"></p>
+<h2 class="h4"><a th:href="@{/news/{id}(id=${item.id})}" th:text="${item.title}"></a></h2>
+<p class="text-secondary mb-0" th:if="${!#strings.isEmpty(item.source)}">Источник: <span th:text="${item.source}"></span></p></article>
+</section>
+</html>

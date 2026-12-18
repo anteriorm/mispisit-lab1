@@ -20,6 +20,12 @@ public class Tournament {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate date;
 
+    @Column(nullable = false, length = 500)
+    private String description = "Не указано";
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
     public Tournament() {}
 
     public Tournament(Long id, String title, String discipline, String format, LocalDate date) {

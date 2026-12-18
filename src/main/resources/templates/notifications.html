@@ -1,15 +1,4 @@
 <!doctype html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout :: page('Уведомления', ~{::section})}">
-<section>
-    <h1>Уведомления</h1>
-    <p class="text-body-secondary" th:if="${notification == null}">Пока нет уведомлений.</p>
-    <article class="card p-3" th:if="${notification != null}">
-        <h2 class="h5">Создан турнир</h2>
-        <p><a th:href="@{/tournaments/{id}(id=${notification.tournament.id})}"
-              th:text="${notification.tournament.title}">Карточка турнира</a></p>
-        <p th:text="${notification.status == 'NEW' ? 'Новое' : notification.status}">Новое</p>
-        <time th:datetime="${notification.createdAt}" th:text="${notificationTime}"></time>
-    </article>
-</section>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Уведомления', ~{::section})}">
+<section><h1>Уведомления</h1><div class="panel p-4 mb-3" th:if="${tournamentNotification != null}"><h2 class="h5">Создан турнир</h2><a th:href="@{/tournaments/{id}(id=${tournamentNotification.tournament.id})}" th:text="${tournamentNotification.tournament.title}"></a><p class="mt-2">Новое · <span th:text="${tournamentTime}"></span></p></div><div class="panel p-4" th:if="${newsNotification != null}"><h2 class="h5">Опубликована новость</h2><a th:href="@{/news/{id}(id=${newsNotification.news.id})}" th:text="${newsNotification.news.title}"></a><p class="mt-2">Новое · <span th:text="${newsTime}"></span></p></div><p th:if="${tournamentNotification == null and newsNotification == null}">Пока нет уведомлений</p></section>
 </html>

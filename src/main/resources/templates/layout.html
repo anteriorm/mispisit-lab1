@@ -11,12 +11,12 @@
 <header class="site-header">
     <nav class="d-flex flex-column gap-2 p-4" aria-label="Основная навигация">
         <a class="brand" th:href="@{/}">VR-Tourney</a>
-        <span class="version align-self-start">0.0.5</span>
+        <span class="version align-self-start">0.0.6</span>
         <div class="nav flex-column gap-1 mt-3">
             <a class="nav-link" th:href="@{/}">Главная</a>
             <a class="nav-link" th:href="@{/tournaments}">Турниры</a>
             <a class="nav-link" th:href="@{/tournaments/new}">Создать турнир</a>
-            <a class="nav-link" th:href="@{/notifications}">Уведомления</a>
+            <a class="nav-link" th:href="@{/news}">Новости</a><a class="nav-link" th:href="@{/notifications}">Уведомления</a>
             <a class="nav-link" th:href="@{/tournaments/admin-panel}">Панель администратора</a>
         </div>
     </nav>
@@ -24,3 +24,5 @@
 <main class="workspace p-4 p-lg-5" th:insert="${content}"></main>
 </body>
 </html>
+
+
