@@ -1,10 +1,20 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Карточка новости', ~{::section})}">
-<section class="panel p-4">
-<h1 th:text="${item.title}">Заголовок</h1>
-<p><strong>Рубрика:</strong> <span th:text="${item.category}"></span></p>
-<p><strong>Источник:</strong> <span th:text="${item.source}"></span></p>
-<p th:text="${item.body}">Текст новости</p>
-<p><a href="/news">← Назад к ленте</a></p><a class="btn btn-outline-secondary" th:href="@{/news/{id}/edit(id=${item.id})}">Редактировать</a>
+<section class="narrow">
+    <a class="back-link" th:href="@{/news}">← К новостям</a>
+    <article class="panel article-panel">
+        <div class="article-meta">
+            <span class="category-chip" th:text="${#strings.isEmpty(item.category) ? 'Без рубрики' : item.category}"></span>
+            <time class="news-date" th:text="${item.publishedDateLabel}"></time>
+        </div>
+        <h1 th:text="${item.title}">Заголовок</h1>
+        <span class="news-source" th:if="${!#strings.isEmpty(item.source)}">Источник: <strong th:text="${item.source}"></strong></span>
+        <div class="article-body" th:if="${!#strings.isEmpty(item.body)}" th:text="${item.body}">Текст новости</div>
+        <div class="article-actions">
+            <a class="btn btn-primary" th:if="${item.tournamentId != null}" th:href="@{/tournaments/{id}(id=${item.tournamentId})}">Открыть турнир →</a>
+            <a class="btn btn-soft" th:href="@{/news}">Все новости</a>
+            <a class="btn btn-outline-secondary" th:href="@{/news/{id}/edit(id=${item.id})}">Редактировать</a>
+        </div>
+    </article>
 </section>
 </html>

@@ -20,5 +20,13 @@ public class NewsPublicationService {
         var item = news.add(title, category, source, body);
         notifications.save(new NewsNotification(item));
     }
+
+    @Transactional
+    public void announce(Long tournamentId, String title, String body) {
+        var item = news.add(title, "Турниры", "VR-Tourney", body);
+        item.setTournamentId(tournamentId);
+        notifications.save(new NewsNotification(item));
+    }
 }
+
 

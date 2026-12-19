@@ -15,7 +15,7 @@ public class NewsService {
     }
 
     public List<NewsItem> findAll() {
-        return repository.findAll(Sort.by("id"));
+        return repository.findAll(Sort.by(Sort.Direction.DESC,"publishedAt","id"));
     }
 
     public NewsItem findById(Long id) {
@@ -26,4 +26,5 @@ public class NewsService {
         return repository.save(new NewsItem(null, title.trim(), category, source, body));
     }
 }
+
 

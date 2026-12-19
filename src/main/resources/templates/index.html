@@ -1,7 +1,27 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Главная', ~{::section})}">
 <section>
-<div class="panel p-5 mb-4"><h1>VR-Tourney</h1><p class="lead">Турниры и новости VR-спорта</p><p>Организуйте соревнования, следите за событиями и новостями на одной платформе.</p><a class="btn btn-primary" th:href="@{/tournaments}">Турниры</a> <a class="btn btn-secondary" th:href="@{/news}">Новости</a></div>
-<div class="row g-3"><div class="col-md-6"><div class="panel p-4"><h2 class="h4">Участнику</h2><p>Выберите соревнование и узнайте его условия.</p><a th:href="@{/tournaments}">Перейти к турнирам →</a></div></div><div class="col-md-6"><div class="panel p-4"><h2 class="h4">Читателю</h2><p>Следите за новостями VR-спорта и объявлениями.</p><a th:href="@{/news}">Открыть ленту →</a></div></div></div>
+    <div class="panel hero">
+        <div class="hero-copy">
+            <h1>VR-Tourney</h1>
+            <p>Платформа VR-спорта: организуйте соревнования, следите за турнирными сетками и читайте актуальные новости.</p>
+            <div class="card-actions">
+                <a class="btn btn-primary" th:href="@{/tournaments}">Смотреть турниры →</a>
+                <a class="btn btn-soft" th:href="@{/tournaments/new}">Создать турнир</a>
+            </div>
+        </div>
+    </div>
+    <div class="home-grid">
+        <article class="panel home-card">
+            <h2>Соревнования</h2>
+            <p>Просматривайте даты, дисциплины, форматы и результаты турниров.</p>
+            <a class="btn btn-soft" th:href="@{/tournaments}">Открыть список турниров →</a>
+        </article>
+        <article class="panel home-card">
+            <h2>Новости VR-спорта</h2>
+            <p>Анонсы соревнований и публикации редакции — в одной ленте.</p>
+            <a class="btn btn-soft" th:href="@{/news}">Открыть ленту →</a>
+        </article>
+    </div>
 </section>
 </html>

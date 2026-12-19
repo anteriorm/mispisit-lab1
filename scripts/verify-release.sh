@@ -12,6 +12,7 @@ mkdir -p verification
 dc(){ docker compose -p "$PROJECT" "$@"; }
 sql(){ dc exec -T db psql -v ON_ERROR_STOP=1 -At -U app -d app -c "$1"; }
 check(){ if [[ "$1" != "$2" ]]; then echo "FAIL: $3; expected [$2], got [$1]"; exit 1; fi; echo "PASS: $3"; }
+contains(){ if ! grep -Fq -- "$2" "$1"; then echo "FAIL: $3; expected [$2] in $1"; exit 1; fi; echo "PASS: $3"; }
 cleanup(){
   local outcome=$?
   trap - EXIT
@@ -68,6 +69,8 @@ grep -q 'Legacy Cup' verification/tournament.html
 grep -q 'Не указано' verification/tournament.html
 curl -fsS --data-urlencode 'title=Release News' --data-urlencode 'category=News' --data-urlencode 'source=CI' --data-urlencode 'body=Release verification' "$BASE/news/new" >/dev/null
 check "$(sql "SELECT count(*) FROM news WHERE title='Release News'")" 1 "news created via HTTP"
+curl -fsS "$BASE/notifications" >verification/manual-news-notification.html
+contains verification/manual-news-notification.html "Release News" "manual news notification"
 if [[ "$TAG" == "0.0.7" ]]; then
   check "$(sql "SELECT count(*) FROM news WHERE title='Legacy News'")" 1 "news survives lab6-to-lab7 upgrade"
   curl -fsS --data-urlencode 'title=CI Masters' --data-urlencode 'discipline=Eleven' --data-urlencode 'format=1x1' --data-urlencode 'date=2027-01-22' --data-urlencode 'description=Open event' --data-urlencode 'announce=true' --data-urlencode 'announcementTitle=CI Masters Announcement' --data-urlencode 'announcementText=Open championship' "$BASE/tournaments/new" >/dev/null
@@ -85,12 +88,18 @@ if [[ "$TAG" == "0.0.7" ]]; then
   curl -fsS --data 'side=2' "$BASE/tournaments/1/bracket/$final/winner" >/dev/null
   check "$(sql "SELECT winner FROM bracket_matches WHERE id=$final")" Gamma "final winner"
   curl -fsS "$BASE/tournaments/1/bracket" >verification/bracket.html
-  grep -q 'Gamma' verification/bracket.html
+  contains verification/bracket.html "Победитель турнира: Gamma" "bracket winner rendered"
 fi
 curl -fsS "$BASE/news" >verification/news.html
-grep -q 'Release News' verification/news.html
+contains verification/news.html "Release News" "manual news rendered"
 curl -fsS "$BASE/notifications" >verification/notifications.html
-grep -q 'Release News' verification/notifications.html
+if [[ "$TAG" == "0.0.7" ]]; then
+  contains verification/news.html "CI Masters Announcement" "announcement rendered"
+  contains verification/notifications.html "CI Masters Announcement" "latest news notification"
+  contains verification/notifications.html "CI Masters" "latest tournament notification"
+else
+  contains verification/notifications.html "Release News" "latest news notification"
+fi
 
 # Backup and restore in a fresh disposable volume, never a user's production DB.
 dc stop app

@@ -1,19 +1,39 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Добавить новость', ~{::section})}">
-<section class="panel p-4">
-<h1>Добавить новость</h1>
-<p class="error" th:if="${error}" th:text="${error}"></p>
-<form th:action="@{/news/new}" th:object="${newsItem}" method="post">
-    <label class="form-label d-block mt-3">Заголовок *</label>
-    <input class="form-control" type="text" th:field="*{title}" required />
-    <label class="form-label d-block mt-3">Рубрика</label>
-    <input class="form-control" type="text" th:field="*{category}" placeholder="Турниры / Киберспорт / Обзоры" />
-    <label class="form-label d-block mt-3">Источник</label>
-    <input class="form-control" type="text" th:field="*{source}" />
-    <label class="form-label d-block mt-3">Текст</label>
-    <textarea class="form-control" th:field="*{body}" rows="4"></textarea>
-    
-    <button class="btn btn-primary mt-3" type="submit">Сохранить</button>
-</form>
+<section class="narrow">
+    <a class="back-link" th:href="@{/news}">← К новостям</a>
+    <header class="page-heading">
+        <div><h1>Добавить новость</h1><p>Заполните заголовок и содержание публикации.</p></div>
+    </header>
+    <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
+    <form class="panel form-panel" th:action="@{/news/new}" th:object="${newsItem}" method="post">
+        <div class="form-grid">
+            <div class="span-all">
+                <label class="form-label" for="title">Заголовок *</label>
+                <input class="form-control" type="text" th:field="*{title}" maxlength="160" placeholder="Название публикации" required>
+            </div>
+            <div>
+                <label class="form-label" for="category">Рубрика</label>
+                <input class="form-control" type="text" th:field="*{category}" list="news-categories" placeholder="Выберите или введите рубрику">
+                <datalist id="news-categories">
+                    <option value="Турниры"></option><option value="VR-спорт"></option><option value="Киберспорт"></option>
+                    <option value="Новости"></option><option value="Обзоры"></option>
+                </datalist>
+            </div>
+            <div>
+                <label class="form-label" for="source">Источник</label>
+                <input class="form-control" type="text" th:field="*{source}" placeholder="Например, редакция VR-Tourney">
+            </div>
+            <div class="span-all">
+                <label class="form-label" for="body">Текст новости</label>
+                <textarea class="form-control" th:field="*{body}" rows="8" maxlength="2000" placeholder="Расскажите о событии…"></textarea>
+                <small class="text-secondary">До 2000 символов.</small>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Опубликовать новость</button>
+            <a class="btn btn-soft" th:href="@{/news}">Отмена</a>
+        </div>
+    </form>
 </section>
 </html>
